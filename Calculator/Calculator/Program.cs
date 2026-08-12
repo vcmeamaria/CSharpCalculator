@@ -57,6 +57,21 @@ while (keepRunning)
         break;
     }
 
+    //switch expression
+
+    string operationName = choice switch
+    {
+        "1" => "Addition",
+        "2" => "Subtraction",
+        "3" => "Multiplication",
+        "4" => "Division",
+        "5" => "Modulus",
+        "6" => "Power",
+        "7" => "Square Root",
+        "8" => "Percentage",
+        _ => "Unknown"
+    };
+
     //validate menu choice
 
     if (choice != "1" &&
@@ -74,6 +89,10 @@ while (keepRunning)
 
         continue;
     }
+
+    Console.WriteLine();
+    Console.WriteLine($"Selected operation: {operationName}");
+    Console.WriteLine();
 
     //prompt user for first number
 
