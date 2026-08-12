@@ -1,5 +1,7 @@
 ﻿bool keepRunning = true;
 
+int calculationCount = 0;
+
 while (keepRunning)
 {
     //heading
@@ -37,6 +39,7 @@ while (keepRunning)
         keepRunning = false;
 
         Console.WriteLine();
+        Console.WriteLine($"You completed {calculationCount} calculations.");
         Console.WriteLine("Calculator closed.");
 
         break;
@@ -113,6 +116,8 @@ while (keepRunning)
                 $"Result: {number1} + {number2} = {result}"
             );
 
+            calculationCount++;
+
             break;
 
         case "2":
@@ -123,6 +128,8 @@ while (keepRunning)
                 $"Result: {number1} - {number2} = {result}"
             );
 
+            calculationCount++;
+
             break;
 
         case "3":
@@ -132,6 +139,8 @@ while (keepRunning)
             Console.WriteLine(
                 $"Result: {number1} * {number2} = {result}"
             );
+
+            calculationCount++;
 
             break;
 
@@ -153,6 +162,8 @@ while (keepRunning)
                         "This operation has been rounded to two decimal places."
                     );
                 }
+
+                calculationCount++;
             }
             else
             {
@@ -172,6 +183,8 @@ while (keepRunning)
                 Console.WriteLine(
                     $"Result: {number1} % {number2} = {result}"
                 );
+
+                calculationCount++;
             }
             else
             {
@@ -190,6 +203,8 @@ while (keepRunning)
                 $"Result: {number1} to the power of {number2} = {result}"
             );
 
+            calculationCount++;
+
             break;
 
         case "7":
@@ -201,6 +216,8 @@ while (keepRunning)
                 Console.WriteLine(
                     $"Square root of {number1} = {result}"
                 );
+
+                calculationCount++;
             }
             else
             {
@@ -218,6 +235,8 @@ while (keepRunning)
             Console.WriteLine(
                 $"Result: {number1}% of {number2} = {percentage}"
             );
+
+            calculationCount++;
 
             break;
 
@@ -246,6 +265,7 @@ while (keepRunning)
         keepRunning = false;
 
         Console.WriteLine();
+        Console.WriteLine($"You completed {calculationCount} calculations.");
         Console.WriteLine("Calculator closed.");
     }
 
