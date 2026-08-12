@@ -92,9 +92,18 @@ while (keepRunning)
             {
                 result = number1 / number2;
 
+                double roundedResult = Math.Round(result, 2);
+
                 Console.WriteLine(
-                    $"Result: {number1} / {number2} = {result}"
+                    $"Result: {number1} / {number2} = {roundedResult}"
                 );
+
+                if (result != roundedResult)
+                {
+                    Console.WriteLine(
+                        "This operation has been rounded to two decimal places."
+                    );
+                }
             }
             else
             {
