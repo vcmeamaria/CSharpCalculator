@@ -40,15 +40,51 @@ while (keepRunning)
         break;
     }
 
+    if (choice != "1" &&
+    choice != "2" &&
+    choice != "3" &&
+    choice != "4" &&
+    choice != "5")
+    {
+        Console.WriteLine("Invalid calculator option.");
+        Console.WriteLine();
+
+        continue;
+    }
+
     //prompt user for numbers
 
-    Console.Write("Enter the first number: ");
+    double number1;
 
-    double number1 = Convert.ToDouble(Console.ReadLine());
+    while (true)
+    {
+        Console.Write("Enter the first number: ");
 
-    Console.Write("Enter the second number: ");
+        string? input1 = Console.ReadLine();
 
-    double number2 = Convert.ToDouble(Console.ReadLine());
+        if (double.TryParse(input1, out number1))
+        {
+            break;
+        }
+
+        Console.WriteLine("Invalid value. Please enter a number.");
+    }
+
+    double number2;
+
+    while (true)
+    {
+        Console.Write("Enter the second number: ");
+
+        string? input2 = Console.ReadLine();
+
+        if (double.TryParse(input2, out number2))
+        {
+            break;
+        }
+
+        Console.WriteLine("Invalid value. Please enter a number.");
+    }
 
     Console.WriteLine();
 
