@@ -2,6 +2,8 @@
 
 int calculationCount = 0;
 
+List<string> history = new List<string>();
+
 while (keepRunning)
 {
     //heading
@@ -39,6 +41,16 @@ while (keepRunning)
         keepRunning = false;
 
         Console.WriteLine();
+
+        Console.WriteLine("Calculation History:");
+
+        foreach (string calculation in history)
+        {
+            Console.WriteLine(calculation);
+        }
+
+        Console.WriteLine();
+
         Console.WriteLine($"You completed {calculationCount} calculations.");
         Console.WriteLine("Calculator closed.");
 
@@ -118,6 +130,10 @@ while (keepRunning)
 
             calculationCount++;
 
+            history.Add(
+                $"{number1} + {number2} = {result}"
+            );
+
             break;
 
         case "2":
@@ -130,6 +146,10 @@ while (keepRunning)
 
             calculationCount++;
 
+            history.Add(
+                $"{number1} - {number2} = {result}"
+            );
+
             break;
 
         case "3":
@@ -141,6 +161,10 @@ while (keepRunning)
             );
 
             calculationCount++;
+
+            history.Add(
+                $"{number1} * {number2} = {result}"
+            );
 
             break;
 
@@ -164,6 +188,10 @@ while (keepRunning)
                 }
 
                 calculationCount++;
+
+                history.Add(
+                    $"{number1} / {number2} = {roundedResult}"
+                );
             }
             else
             {
@@ -185,6 +213,10 @@ while (keepRunning)
                 );
 
                 calculationCount++;
+
+                history.Add(
+                    $"{number1} % {number2} = {result}"
+                );
             }
             else
             {
@@ -205,6 +237,10 @@ while (keepRunning)
 
             calculationCount++;
 
+            history.Add(
+                $"{number1} to the power of {number2} = {result}"
+            );
+
             break;
 
         case "7":
@@ -218,6 +254,10 @@ while (keepRunning)
                 );
 
                 calculationCount++;
+
+                history.Add(
+                    $"Square root of {number1} = {result}"
+                );
             }
             else
             {
@@ -237,6 +277,10 @@ while (keepRunning)
             );
 
             calculationCount++;
+
+            history.Add(
+                $"{number1}% of {number2} = {percentage}"
+            );
 
             break;
 
@@ -265,6 +309,16 @@ while (keepRunning)
         keepRunning = false;
 
         Console.WriteLine();
+
+        Console.WriteLine("Calculation History:");
+
+        foreach (string calculation in history)
+        {
+            Console.WriteLine(calculation);
+        }
+
+        Console.WriteLine();
+
         Console.WriteLine($"You completed {calculationCount} calculations.");
         Console.WriteLine("Calculator closed.");
     }
