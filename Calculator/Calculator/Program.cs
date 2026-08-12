@@ -2,8 +2,7 @@
 
 while (keepRunning)
 {
-
-//heading
+    //heading
 
     Console.WriteLine("================================");
     Console.WriteLine("       C# CONSOLE CALCULATOR");
@@ -18,7 +17,9 @@ while (keepRunning)
     Console.WriteLine("3. Multiplication");
     Console.WriteLine("4. Division");
     Console.WriteLine("5. Modulus");
-    Console.WriteLine("6. Exit");
+    Console.WriteLine("6. Power");
+    Console.WriteLine("7. Square Root");
+    Console.WriteLine("8. Exit");
 
     Console.WriteLine();
 
@@ -30,7 +31,7 @@ while (keepRunning)
 
     //check if user wants to exit
 
-    if (choice == "6")
+    if (choice == "8")
     {
         keepRunning = false;
 
@@ -40,15 +41,61 @@ while (keepRunning)
         break;
     }
 
-    //prompt user for numbers
+    //validate menu choice
 
-    Console.Write("Enter the first number: ");
+    if (choice != "1" &&
+        choice != "2" &&
+        choice != "3" &&
+        choice != "4" &&
+        choice != "5" &&
+        choice != "6" &&
+        choice != "7")
+    {
+        Console.WriteLine();
+        Console.WriteLine("Invalid calculator option.");
+        Console.WriteLine();
 
-    double number1 = Convert.ToDouble(Console.ReadLine());
+        continue;
+    }
 
-    Console.Write("Enter the second number: ");
+    //prompt user for first number
 
-    double number2 = Convert.ToDouble(Console.ReadLine());
+    double number1;
+
+    while (true)
+    {
+        Console.Write("Enter the first number: ");
+
+        string? input1 = Console.ReadLine();
+
+        if (double.TryParse(input1, out number1))
+        {
+            break;
+        }
+
+        Console.WriteLine("Invalid value. Please enter a number.");
+    }
+
+    //square root only needs one number
+
+    double number2 = 0;
+
+    if (choice != "7")
+    {
+        while (true)
+        {
+            Console.Write("Enter the second number: ");
+
+            string? input2 = Console.ReadLine();
+
+            if (double.TryParse(input2, out number2))
+            {
+                break;
+            }
+
+            Console.WriteLine("Invalid value. Please enter a number.");
+        }
+    }
 
     Console.WriteLine();
 
@@ -92,9 +139,18 @@ while (keepRunning)
             {
                 result = number1 / number2;
 
+                double roundedResult = Math.Round(result, 2);
+
                 Console.WriteLine(
-                    $"Result: {number1} / {number2} = {result}"
+                    $"Result: {number1} / {number2} = {roundedResult}"
                 );
+
+                if (result != roundedResult)
+                {
+                    Console.WriteLine(
+                        "This operation has been rounded to two decimal places."
+                    );
+                }
             }
             else
             {
@@ -124,6 +180,35 @@ while (keepRunning)
 
             break;
 
+        case "6":
+
+            result = Math.Pow(number1, number2);
+
+            Console.WriteLine(
+                $"Result: {number1} to the power of {number2} = {result}"
+            );
+
+            break;
+
+        case "7":
+
+            if (number1 >= 0)
+            {
+                result = Math.Sqrt(number1);
+
+                Console.WriteLine(
+                    $"Square root of {number1} = {result}"
+                );
+            }
+            else
+            {
+                Console.WriteLine(
+                    "Error: Square root cannot be calculated for a negative number."
+                );
+            }
+
+            break;
+
         default:
 
             Console.WriteLine("Invalid calculator option.");
@@ -141,8 +226,6 @@ while (keepRunning)
     Console.WriteLine();
 
     Console.Write("Select an option: ");
-
-    // Read user input for next choice
 
     string? nextChoice = Console.ReadLine();
 
