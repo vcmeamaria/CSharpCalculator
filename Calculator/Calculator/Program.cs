@@ -19,7 +19,8 @@ while (keepRunning)
     Console.WriteLine("5. Modulus");
     Console.WriteLine("6. Power");
     Console.WriteLine("7. Square Root");
-    Console.WriteLine("8. Exit");
+    Console.WriteLine("8. Percentage");
+    Console.WriteLine("9. Exit");
 
     Console.WriteLine();
 
@@ -31,7 +32,7 @@ while (keepRunning)
 
     //check if user wants to exit
 
-    if (choice == "8")
+    if (choice == "9")
     {
         keepRunning = false;
 
@@ -49,7 +50,8 @@ while (keepRunning)
         choice != "4" &&
         choice != "5" &&
         choice != "6" &&
-        choice != "7")
+        choice != "7" &&
+        choice != "8")
     {
         Console.WriteLine();
         Console.WriteLine("Invalid calculator option.");
@@ -206,6 +208,16 @@ while (keepRunning)
                     "Error: Square root cannot be calculated for a negative number."
                 );
             }
+
+            break;
+
+        case "8":
+
+            double percentage = (number1 / 100) * number2;
+
+            Console.WriteLine(
+                $"Result: {number1}% of {number2} = {percentage}"
+            );
 
             break;
 
