@@ -24,7 +24,8 @@ while (keepRunning)
     Console.WriteLine("6. Power");
     Console.WriteLine("7. Square Root");
     Console.WriteLine("8. Percentage");
-    Console.WriteLine("9. Exit");
+    Console.WriteLine("9. Calculation History");
+    Console.WriteLine("10. Exit");
 
     Console.WriteLine();
 
@@ -36,17 +37,28 @@ while (keepRunning)
 
     //check if user wants to exit
 
-    if (choice == "9")
+    if (choice == "10")
     {
         keepRunning = false;
 
         Console.WriteLine();
 
         Console.WriteLine("Calculation History:");
+        Console.WriteLine();
 
-        foreach (string calculation in history)
+        if (history.Count == 0)
         {
-            Console.WriteLine(calculation);
+            Console.WriteLine("There are no records yet.");
+        }
+        else
+        {
+            int historyNumber = 1;
+
+            foreach (string calculation in history)
+            {
+                Console.WriteLine($"{historyNumber}. {calculation}");
+                historyNumber++;
+            }
         }
 
         Console.WriteLine();
@@ -55,6 +67,53 @@ while (keepRunning)
         Console.WriteLine("Calculator closed.");
 
         break;
+    }
+
+    //validate menu choice
+
+    if (choice != "1" &&
+        choice != "2" &&
+        choice != "3" &&
+        choice != "4" &&
+        choice != "5" &&
+        choice != "6" &&
+        choice != "7" &&
+        choice != "8" &&
+        choice != "9")
+    {
+        Console.WriteLine();
+        Console.WriteLine("Invalid calculator option.");
+        Console.WriteLine("Only values from 1 to 10 are valid.");
+        Console.WriteLine();
+
+        continue;
+    }
+
+    //display calculation history
+
+    if (choice == "9")
+    {
+        Console.WriteLine();
+        Console.WriteLine("Calculation History:");
+        Console.WriteLine();
+
+        if (history.Count == 0)
+        {
+            Console.WriteLine("There are no records yet.");
+        }
+        else
+        {
+            int historyNumber = 1;
+
+            foreach (string calculation in history)
+            {
+                Console.WriteLine($"{historyNumber}. {calculation}");
+                historyNumber++;
+            }
+        }
+
+        Console.WriteLine();
+        continue;
     }
 
     //switch expression
@@ -71,24 +130,6 @@ while (keepRunning)
         "8" => "Percentage",
         _ => "Unknown"
     };
-
-    //validate menu choice
-
-    if (choice != "1" &&
-        choice != "2" &&
-        choice != "3" &&
-        choice != "4" &&
-        choice != "5" &&
-        choice != "6" &&
-        choice != "7" &&
-        choice != "8")
-    {
-        Console.WriteLine();
-        Console.WriteLine("Invalid calculator option.");
-        Console.WriteLine();
-
-        continue;
-    }
 
     Console.WriteLine();
     Console.WriteLine($"Selected operation: {operationName}");
@@ -302,12 +343,6 @@ while (keepRunning)
             );
 
             break;
-
-        default:
-
-            Console.WriteLine("Invalid calculator option.");
-
-            break;
     }
 
     Console.WriteLine();
@@ -330,10 +365,21 @@ while (keepRunning)
         Console.WriteLine();
 
         Console.WriteLine("Calculation History:");
+        Console.WriteLine();
 
-        foreach (string calculation in history)
+        if (history.Count == 0)
         {
-            Console.WriteLine(calculation);
+            Console.WriteLine("There are no records yet.");
+        }
+        else
+        {
+            int historyNumber = 1;
+
+            foreach (string calculation in history)
+            {
+                Console.WriteLine($"{historyNumber}. {calculation}");
+                historyNumber++;
+            }
         }
 
         Console.WriteLine();
